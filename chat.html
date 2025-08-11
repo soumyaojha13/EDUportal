@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>chat</title>
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+    <div class="alumni-chat-container">
+        <header class="chat-header">
+          <h2>Connect with Alumni</h2>
+          <p>Get career advice, mentorship, and insights from our alumni network</p>
+        </header>
+      
+        <div class="chat-main">
+          <!-- Alumni Directory Sidebar -->
+          <aside class="alumni-directory">
+            <div class="search-filter">
+              <input type="text" placeholder="Search alumni by name, company, or field">
+              <div class="filter-options">
+                <select id="industry-filter">
+                  <option value="">All Industries</option>
+                  <option value="tech">Technology</option>
+                  <option value="finance">Finance</option>
+                  <option value="healthcare">Healthcare</option>
+                  <!-- More options -->
+                </select>
+                <select id="graduation-year">
+                  <option value="">All Years</option>
+                  <option value="2020s">2020-2029</option>
+                  <option value="2010s">2010-2019</option>
+                  <!-- More options -->
+                </select>
+              </div>
+            </div>
+      
+            <div class="alumni-list">
+              <div class="alumni-card active">
+                <img src="profile1.jpg" alt="Sarah Johnson" class="profile-pic">
+                <div class="alumni-info">
+                  <h4>Sarah Johnson</h4>
+                  <p>Software Engineer at TechCo</p>
+                  <p class="grad-year">Class of 2018</p>
+                </div>
+              </div>
+      
+              <div class="alumni-card">
+                <img src="profile2.jpg" alt="Michael Chen" class="profile-pic">
+                <div class="alumni-info">
+                  <h4>Michael Chen</h4>
+                  <p>Investment Banker at FinanceCorp</p>
+                  <p class="grad-year">Class of 2015</p>
+                </div>
+              </div>
+              <!-- More alumni cards -->
+            </div>
+          </aside>
+      
+          <!-- Chat Interface -->
+          <section class="chat-interface">
+            <div class="chat-header">
+              <div class="current-chat-info">
+                <img src="profile1.jpg" alt="Sarah Johnson" class="profile-pic">
+                <div>
+                  <h3>Sarah Johnson</h3>
+                  <p>Software Engineer at TechCo • Class of 2018</p>
+                </div>
+              </div>
+              <button class="schedule-call">Schedule Video Call</button>
+            </div>
+      
+            <div class="message-container">
+              <div class="message received">
+                <p>Hi there! I'd be happy to answer any questions you have about working in tech.</p>
+                <span class="timestamp">Today, 10:30 AM</span>
+              </div>
+              
+              <div class="message sent">
+                <p>Thank you for connecting! I'm interested in learning how you transitioned from our program to your current role.</p>
+                <span class="timestamp">Today, 10:35 AM</span>
+              </div>
+            </div>
+      
+            <div class="message-input">
+              <textarea placeholder="Type your message here..."></textarea>
+              <div class="input-actions">
+                <button class="attach-file"><i class="fas fa-paperclip"></i></button>
+                <button class="send-message">Send</button>
+              </div>
+            </div>
+          </section>
+      
+          <!-- Alumni Profile Sidebar -->
+          <aside class="alumni-profile">
+            <div class="profile-header">
+              <img src="profile1.jpg" alt="Sarah Johnson" class="profile-pic-large">
+              <h3>Sarah Johnson</h3>
+              <p>Software Engineer at TechCo</p>
+              <p class="grad-year">Class of 2018</p>
+            </div>
+      
+            <div class="profile-details">
+              <h4>About</h4>
+              <p>Specializes in front-end development and UX design. Previously worked at StartupInc before moving to TechCo.</p>
+      
+              <h4>Education</h4>
+              <p>BS in Computer Science, Medicaps Univeristy, 2018</p>
+      
+              <h4>Expertise</h4>
+              <div class="expertise-tags">
+                <span class="tag">Career Advice</span>
+                <span class="tag">Tech Industry</span>
+                <span class="tag">Interview Prep</span>
+              </div>
+      
+              <h4>Availability</h4>
+              <p>Typically responds within 24 hours</p>
+              <p>Available for video calls on Thursdays</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <script src="chat.js"></script>
+</body>
+</html>

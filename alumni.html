@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Animation classes */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        
+        .slide-up {
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        .pulse-hover:hover {
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Card hover effect */
+        .alumni-card {
+            transition: all 0.3s ease;
+        }
+        
+        .alumni-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .alumni-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .alumni-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <header>
+        <nav class="bg-green-700 w-full flex justify-between items-center h-20 px-6 text-white relative">
+            <div>
+                <a href="home.html"> <img src="https://via.placeholder.com/150x50?text=EduPortal" alt="EduPortal Logo" class="h-12 "></a>
+            </div>
+    
+            <ul class="hidden md:flex items-center space-x-6">
+                
+                
+                <li><a href="reports.html" class="hover:text-green-300 transition-all duration-75 font-semibold text-xl">Reports</a></li>
+                <li><a href="alumni.html" class="hover:text-green-300 transition-all duration-75 font-semibold text-xl border-b-2 border-white">Alumni</a></li>
+                <li><a href="analysis.html" class="hover:text-green-300 transition-all duration-75 font-semibold text-xl">Marksheet Analysis</a></li>
+            </ul>
+    
+            <div class="flex space-x-4">
+               
+            </div>
+            
+            <!-- Mobile menu button -->
+            <button class="md:hidden text-white focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </nav>
+    </header>
+    
+    <main class="container mx-auto px-4 py-8">
+        <!-- Hero Section -->
+        <section class="text-center mb-12 fade-in">
+            <h1 class="hero-title text-4xl md:text-5xl font-bold text-green-800 mb-4">Welcome to Our Alumni Network</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Connect with former students, explore opportunities, and grow your professional network.</p>
+            
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap justify-center gap-4 mt-8 slide-up">
+                <button id="chatBtn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-full transition-all flex items-center pulse-hover">
+                    <i class="fas fa-comments mr-2"></i> <a href="chat.html">Chat with Alumni</a> 
+                </button>
+                <button id="eventsBtn" class="bg-white hover:bg-gray-100 text-green-600 border border-green-600 font-bold py-3 px-6 rounded-full transition-all flex items-center">
+                    <i class="fas fa-calendar-alt mr-2"></i> <a href="viewevents.html"> View Events</a>
+                </button>
+                <button id="mentorshipBtn" class="bg-green-800 hover:bg-green-900 text-white font-bold py-3 px-6 rounded-full transition-all flex items-center">
+                    <i class="fas fa-hands-helping mr-2"></i> Get Mentorship
+                </button>
+            </div>
+        </section>
+        
+        <!-- Features Section -->
+        <section class="mb-16">
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Mentorship Feature -->
+                <div id="mentorshipFeature" class="bg-white p-6 rounded-xl shadow-md alumni-card">
+                    <div class="text-green-600 mb-4">
+                        <i class="fas fa-hands-helping text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Mentorship Program</h3>
+                    <p class="text-gray-600 mb-4">Connect with experienced alumni who can guide you in your career path and personal development.</p>
+                    <button class="text-green-600 font-semibold hover:text-green-800 transition-all">
+                        Learn More <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+                
+                <!-- Events Feature -->
+                <div id="eventsFeature" class="bg-white p-6 rounded-xl shadow-md alumni-card">
+                    <div class="text-green-600 mb-4">
+                        <i class="fas fa-calendar-check text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Alumni Events</h3>
+                    <p class="text-gray-600 mb-4">Stay updated with networking events, reunions, and professional development opportunities.</p>
+                    <button class="text-green-600 font-semibold hover:text-green-800 transition-all">
+                        View Calendar <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+                
+                <!-- Networking Feature -->
+                <div id="chatFeature" class="bg-white p-6 rounded-xl shadow-md alumni-card">
+                    <div class="text-green-600 mb-4">
+                        <i class="fas fa-network-wired text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Alumni Network</h3>
+                    <p class="text-gray-600 mb-4">Engage with our global community of alumni across various industries and professions.</p>
+                    <button class="text-green-600 font-semibold hover:text-green-800 transition-all">
+                        Connect Now <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Alumni Spotlight -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-green-800 mb-8">Alumni Spotlight</h2>
+            
+            <div class="alumni-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Alumni Card 1 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md alumni-card">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Alumni" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg">Sarah Johnson</h3>
+                        <p class="text-green-600">Class of 2015</p>
+                        <p class="text-gray-600 text-sm mt-2">Software Engineer at Google</p>
+                        <button class="mt-3 text-green-600 text-sm font-semibold hover:text-green-800 transition-all">
+                            View Profile <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Alumni Card 2 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md alumni-card">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Alumni" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg">Michael Chen</h3>
+                        <p class="text-green-600">Class of 2012</p>
+                        <p class="text-gray-600 text-sm mt-2">Marketing Director at Nike</p>
+                        <button class="mt-3 text-green-600 text-sm font-semibold hover:text-green-800 transition-all">
+                            View Profile <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Alumni Card 3 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md alumni-card">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Alumni" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg">Priya Patel</h3>
+                        <p class="text-green-600">Class of 2018</p>
+                        <p class="text-gray-600 text-sm mt-2">Medical Researcher at Mayo Clinic</p>
+                        <button class="mt-3 text-green-600 text-sm font-semibold hover:text-green-800 transition-all">
+                            View Profile <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Alumni Card 4 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md alumni-card">
+                    <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Alumni" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg">David Wilson</h3>
+                        <p class="text-green-600">Class of 2010</p>
+                        <p class="text-gray-600 text-sm mt-2">Financial Analyst at JPMorgan</p>
+                        <button class="mt-3 text-green-600 text-sm font-semibold hover:text-green-800 transition-all">
+                            View Profile <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-full transition-all">
+                    View All Alumni <i class="fas fa-chevron-right ml-1"></i>
+                </button>
+            </div>
+        </section>
+        
+        <!-- Upcoming Events -->
+        <section class="bg-green-50 rounded-xl p-8 mb-16 slide-up">
+            <h2 class="text-3xl font-bold text-center text-green-800 mb-8">Upcoming Events</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Event 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-start">
+                        <div class="bg-green-100 text-green-800 rounded-lg p-3 text-center mr-4">
+                            <div class="font-bold text-xl">15</div>
+                            <div class="text-sm">JUN</div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">Annual Alumni Meet</h3>
+                            <p class="text-gray-600 text-sm">10:00 AM - 4:00 PM</p>
+                            <p class="text-gray-600 text-sm mt-1">Main Campus Auditorium</p>
+                            <button class="mt-3 text-green-600 text-sm font-semibold hover:text-green-800 transition-all">
+                                Register Now <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Event 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-start">
+                        <div class="bg-green-100 text-green-800 rounded-lg p-3 text-center mr-4">
+                            <div class="font-bold text-xl">22</div>
+                            <div class="text-sm">JUN</div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">Career Networking Night</h3>
+                            <p class="text-gray-600 text-sm">6:00 PM - 9:00 PM</p>
+                            <p class="text-gray-600 text-sm mt-1">Downtown Conference Center</p>
+                            <button class="mt-3 text-green-600 text-sm font-semibold hover:text-green-800 transition-all">
+                                Register Now <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Event 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-start">
+                        <div class="bg-green-100 text-green-800 rounded-lg p-3 text-center mr-4">
+                            <div class="font-bold text-xl">05</div>
+                            <div class="text-sm">JUL</div>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">Young Alumni Mixer</h3>
+                            <p class="text-gray-600 text-sm">7:00 PM - 10:00 PM</p>
+                            <p class="text-gray-600 text-sm mt-1">The Rooftop Bar</p>
+                            <button class="mt-3 text-green-600 text-sm font-semibold hover:text-green-800 transition-all">
+                                Register Now <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials -->
+        <section class="mb-16 fade-in">
+            <h2 class="text-3xl font-bold text-center text-green-800 mb-8">Alumni Success Stories</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md relative">
+                    <div class="absolute -top-4 -left-4 text-green-600 text-5xl opacity-20">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-4">"The alumni network helped me land my dream job through a referral. The mentorship program gave me the confidence to negotiate a better salary package."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Testimonial" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Emily Rodriguez</h4>
+                            <p class="text-green-600 text-sm">Product Manager, Class of 2016</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md relative">
+                    <div class="absolute -top-4 -left-4 text-green-600 text-5xl opacity-20">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="text-gray-700 italic mb-4">"Attending alumni events expanded my professional network significantly. I've found clients, partners, and even investors through these connections."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Testimonial" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">James Kim</h4>
+                            <p class="text-green-600 text-sm">Startup Founder, Class of 2014</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Floating Chat Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button id="floatingChatBtn" class="bg-green-600 hover:bg-green-700 text-white rounded-full w-16 h-16 flex items-center justify-center shadow-lg pulse-hover transition-all">
+            <i class="fas fa-comments text-2xl"></i>
+        </button>
+    </div>
+    
+    <footer class="bg-green-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Alumni Portal</h3>
+                    <p class="text-green-200">Connecting past, present, and future generations of our institution.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-green-200 hover:text-white transition-all">Home</a></li>
+                        <li><a href="#" class="text-green-200 hover:text-white transition-all">Events</a></li>
+                        <li><a href="#" class="text-green-200 hover:text-white transition-all">Mentorship</a></li>
+                        <li><a href="#" class="text-green-200 hover:text-white transition-all">Directory</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-green-200 hover:text-white transition-all">Career Services</a></li>
+                        <li><a href="#" class="text-green-200 hover:text-white transition-all">Job Board</a></li>
+                        <li><a href="#" class="text-green-200 hover:text-white transition-all">Volunteer</a></li>
+                        <li><a href="#" class="text-green-200 hover:text-white transition-all">Give Back</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Connect With Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-green-200 hover:text-white text-2xl transition-all"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-green-200 hover:text-white text-2xl transition-all"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-green-200 hover:text-white text-2xl transition-all"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-green-200 hover:text-white text-2xl transition-all"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-green-700 mt-8 pt-6 text-center text-green-300">
+                <p>&copy; 2023 Alumni Network. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+    
+        
+        
+        document.getElementById('eventsBtn').addEventListener('click', function() {
+            // Scroll to events section
+            document.querySelector('#eventsFeature').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+        
+        document.getElementById('mentorshipBtn').addEventListener('click', function() {
+            // Scroll to mentorship section
+            document.querySelector('#mentorshipFeature').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+        
+      
+        
+    </script>
+</body>
+</html>

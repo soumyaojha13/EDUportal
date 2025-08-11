@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Colleges | EduPortal</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary: #2f855a;
+            --primary-light: #38a169;
+            --primary-dark: #276749;
+            --secondary: #f7fafc;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        
+        .college-card {
+            transition: all 0.3s ease;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+        
+        .college-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .college-card:hover {
+            transform: translateY(-5px) !important;
+            box-shadow:  0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-input {
+            transition: all 0.3s ease;
+            background-position: right 1rem center;
+            background-size: 1.5rem;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+        }
+        
+        .review-container {
+            perspective: 1000px;
+        }
+        
+        .review-card {
+            transition: all 0.6s ease-in-out;
+            backface-visibility: hidden;
+            transform-style: preserve-3d;
+        }
+        
+        .review-card.hidden {
+            opacity: 0;
+            transform: rotateY(90deg) scale(0.9);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        .review-card.visible {
+            opacity: 1;
+            transform: rotateY(0) scale(1);
+            position: relative;
+        }
+        
+        .rating-stars {
+            color: #f59e0b;
+            letter-spacing: 0.2rem;
+        }
+        
+        .btn {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.6s ease;
+        }
+        
+        .btn:hover::after {
+            left: 100%;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        .badge {
+            transition: all 0.3s ease;
+        }
+        
+        .badge:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Header -->
+    <header class="bg-green-700 shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <h1 class="text-4xl font-bold text-center text-white mb-2 animate__animated animate__fadeIn">Explore Colleges</h1>
+            <p class="text-xl text-center text-indigo-100 max-w-3xl mx-auto animate__animated animate__fadeIn animate__delay-1s">
+                Discover the perfect higher education institution for your academic journey
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Search Section -->
+        <section class="mb-12 animate__animated animate__fadeIn animate__delay-1s">
+            <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-2xl font-bold text-center text-gray-800 mb-4">Find Your Dream College!</h2>
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        placeholder="Search for colleges by name, location, or major..." 
+                        class="search-input w-full px-6 py-4 border-2 border-green-200 rounded-full focus:border-indigo-500 text-lg"
+                    >
+                    <button class="absolute right-2 top-2 bg-green-600 hover:bg-green-700 text-white py-2 px-6 rounded-full font-medium transition-all duration-300">
+                        Search
+                    </button>
+                </div>
+                <div class="flex flex-wrap justify-center gap-4 mt-6">
+                    <button class="btn bg-green-100 hover:bg-indigo-200 text-green-800 py-2 px-4 rounded-full font-medium transition-all duration-300">
+                        <i class="fas fa-map-marker-alt mr-2"></i> Nearby
+                    </button>
+                    <button class="btn bg-green-100 hover:bg-indigo-200 text-green-800 py-2 px-4 rounded-full font-medium transition-all duration-300">
+                        <i class="fas fa-trophy mr-2"></i> Top Ranked
+                    </button>
+                    <button class="btn bg-green-100 hover:bg-indigo-200 text-green-800 py-2 px-4 rounded-full font-medium transition-all duration-300">
+                        <i class="fas fa-graduation-cap mr-2"></i> By Major
+                    </button>
+                    <button class="btn bg-green-100 hover:bg-indigo-200 text-green-800 py-2 px-4 rounded-full font-medium transition-all duration-300">
+                        <i class="fas fa-filter mr-2"></i> More Filters
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Colleges Section -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Featured Colleges</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- College Card 1 -->
+                <div class="college-card bg-white rounded-xl shadow-md overflow-hidden animate-fade-in-up" style="animation-delay: 0.1s;">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1541178735493-479c1a27ed24?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                             alt="IIT Bombay" 
+                             class="w-full h-48 object-cover">
+                        <div class="absolute top-2 right-2 bg-green-600 text-white px-3 py-1 rounded-full text-sm font-bold badge">
+                            #1 in India
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">IIT Bombay</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="rating-stars">⭐⭐⭐⭐⭐</span>
+                            <span class="text-gray-600 ml-2">(248 reviews)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 flex items-center">
+                            <i class="fas fa-map-marker-alt text-indigo-500 mr-2"></i>
+                            Mumbai, Maharashtra
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Engineering</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Research</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">STEM</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <button class="btn bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg font-medium transition-all duration-300">
+                              <a href="https://www.iitb.ac.in/"> View Details </a> 
+                            </button>
+                            <span class="text-gray-500 text-sm">Public</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- College Card 2 -->
+                <div class="college-card bg-white rounded-xl shadow-md overflow-hidden animate-fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                             alt="St. Stephen's College" 
+                             class="w-full h-48 object-cover">
+                        <div class="absolute top-2 right-2 bg-green-600 text-white px-3 py-1 rounded-full text-sm font-bold badge">
+                            Liberal Arts
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">St. Stephen's College</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="rating-stars">⭐⭐⭐⭐⭐</span>
+                            <span class="text-gray-600 ml-2">(189 reviews)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 flex items-center">
+                            <i class="fas fa-map-marker-alt text-indigo-500 mr-2"></i>
+                            Delhi
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-green-100 text-indigo-800 text-xs px-2 py-1 rounded">Arts</span>
+                            <span class="bg-green-100 text-indigo-800 text-xs px-2 py-1 rounded">Humanities</span>
+                            <span class="bg-green-100 text-indigo-800 text-xs px-2 py-1 rounded">Sciences</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <button class="btn bg-green-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg font-medium transition-all duration-300">
+                              <a href="https://www.ststephens.edu/"> View Details</a> 
+                            </button>
+                            <span class="text-gray-500 text-sm">Private</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- College Card 3 -->
+                <div class="college-card bg-white rounded-xl shadow-md overflow-hidden animate-fade-in-up" style="animation-delay: 0.3s;">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1541178735493-479c1a27ed24?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                             alt="IIM Ahmedabad" 
+                             class="w-full h-48 object-cover">
+                        <div class="absolute top-2 right-2 bg-green-600 text-white px-3 py-1 rounded-full text-sm font-bold badge">
+                            Elite MBA
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">IIM Ahmedabad</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="rating-stars">⭐⭐⭐⭐⭐</span>
+                            <span class="text-gray-600 ml-2">(156 reviews)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 flex items-center">
+                            <i class="fas fa-map-marker-alt text-indigo-500 mr-2"></i>
+                            Ahmedabad, Gujarat
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-green-100 text-indigo-800 text-xs px-2 py-1 rounded">Business</span>
+                            <span class="bg-green-100 text-indigo-800 text-xs px-2 py-1 rounded">MBA</span>
+                            <span class="bg-green-100 text-indigo-800 text-xs px-2 py-1 rounded">Management</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <button class="btn bg-green-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg font-medium transition-all duration-300">
+                              <a href="https://www.iima.ac.in/">  View Details </a>
+                            </button>
+                            <span class="text-gray-500 text-sm">Public</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- College Card 4 -->
+                <div class="college-card bg-white rounded-xl shadow-md overflow-hidden animate-fade-in-up" style="animation-delay: 0.4s;">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                             alt="Christ University" 
+                             class="w-full h-48 object-cover">
+                        <div class="absolute top-2 right-2 bg-green-600 text-white px-3 py-1 rounded-full text-sm font-bold badge">
+                            Diverse Programs
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">Christ University</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="rating-stars">⭐⭐⭐⭐</span>
+                            <span class="text-gray-600 ml-2">(132 reviews)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 flex items-center">
+                            <i class="fas fa-map-marker-alt text-indigo-500 mr-2"></i>
+                            Bangalore, Karnataka
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Arts</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Commerce</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Science</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Law</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <button class="btn bg-green-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg font-medium transition-all duration-300">
+                               <a href="https://www.christuniversity.in/">View Details</a> 
+                            </button>
+                            <span class="text-gray-500 text-sm">Private</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- College Card 5 -->
+                <div class="college-card bg-white rounded-xl shadow-md overflow-hidden animate-fade-in-up" style="animation-delay: 0.5s;">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                             alt="AIIMS Delhi" 
+                             class="w-full h-48 object-cover">
+                        <div class="absolute top-2 right-2 bg-green-600 text-white px-3 py-1 rounded-full text-sm font-bold badge">
+                            Medical
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">AIIMS Delhi</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="rating-stars">⭐⭐⭐⭐⭐</span>
+                            <span class="text-gray-600 ml-2">(201 reviews)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 flex items-center">
+                            <i class="fas fa-map-marker-alt text-indigo-500 mr-2"></i>
+                            New Delhi
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Medicine</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Research</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Healthcare</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <button class="btn bg-green-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg font-medium transition-all duration-300">
+                                View Details
+                            </button>
+                            <span class="text-gray-500 text-sm">Public</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- College Card 6 -->
+                <div class="college-card bg-white rounded-xl shadow-md overflow-hidden animate-fade-in-up" style="animation-delay: 0.6s;">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                             alt="Symbiosis International" 
+                             class="w-full h-48 object-cover">
+                        <div class="absolute top-2 right-2 bg-green-600 text-white px-3 py-1 rounded-full text-sm font-bold badge">
+                            International
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">Symbiosis International</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="rating-stars">⭐⭐⭐⭐</span>
+                            <span class="text-gray-600 ml-2">(98 reviews)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 flex items-center">
+                            <i class="fas fa-map-marker-alt text-indigo-500 mr-2"></i>
+                            Pune, Maharashtra
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-green-100 text-indigo-800 text-xs px-2 py-1 rounded">Business</span>
+                            <span class="bg-green-100 text-indigo-800 text-xs px-2 py-1 rounded">Law</span>
+                            <span class="bg-green-100 text-indigo-800 text-xs px-2 py-1 rounded">Design</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <button class="btn bg-green-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg font-medium transition-all duration-300">
+                                View Details
+                            </button>
+                            <span class="text-gray-500 text-sm">Private</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- College Card 7 -->
+                <div class="college-card bg-white rounded-xl shadow-md overflow-hidden animate-fade-in-up" style="animation-delay: 0.7s;">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                             alt="NIT Trichy" 
+                             class="w-full h-48 object-cover">
+                        <div class="absolute top-2 right-2 bg-indigo-600 text-white px-3 py-1 rounded-full text-sm font-bold badge">
+                            NIT
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">NIT Trichy</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="rating-stars">⭐⭐⭐⭐</span>
+                            <span class="text-gray-600 ml-2">(112 reviews)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 flex items-center">
+                            <i class="fas fa-map-marker-alt text-green-500 mr-2"></i>
+                            Tiruchirappalli, Tamil Nadu
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Engineering</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Technology</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Architecture</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <button class="btn bg-green-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg font-medium transition-all duration-300">
+                                View Details
+                            </button>
+                            <span class="text-gray-500 text-sm">Public</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- College Card 8 -->
+                <div class="college-card bg-white rounded-xl shadow-md overflow-hidden animate-fade-in-up" style="animation-delay: 0.8s;">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                             alt="XLRI Jamshedpur" 
+                             class="w-full h-48 object-cover">
+                        <div class="absolute top-2 right-2 bg-green-600 text-white px-3 py-1 rounded-full text-sm font-bold badge">
+                            Top B-School
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2">XLRI Jamshedpur</h3>
+                        <div class="flex items-center mb-2">
+                            <span class="rating-stars">⭐⭐⭐⭐⭐</span>
+                            <span class="text-gray-600 ml-2">(145 reviews)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 flex items-center">
+                            <i class="fas fa-map-marker-alt text-indigo-500 mr-2"></i>
+                            Jamshedpur, Jharkhand
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Business</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">HR</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Management</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <button class="btn bg-green-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg font-medium transition-all duration-300">
+                                View Details
+                            </button>
+                            <span class="text-gray-500 text-sm">Private</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="mb-16">
+            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-8 review-container">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">What Students & Alumni Say</h2>
+                <div class="relative min-h-48">
+                    <!-- Review 1 -->
+                    <div class="review-card visible">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 mx-auto mb-4 rounded-full overflow-hidden border-4 border-indigo-500">
+                                <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Priya Sharma" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="font-semibold text-xl">Priya Sharma</h3>
+                            <p class="text-gray-500 mb-4">IIT Bombay, Computer Science '21</p>
+                            <div class="rating-stars mb-4">⭐⭐⭐⭐⭐</div>
+                            <p class="text-gray-700 italic">
+                                "The rigorous curriculum and world-class faculty at IIT Bombay prepared me perfectly for my career at Google. 
+                                The alumni network is incredibly strong and supportive."
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 2 -->
+                    <div class="review-card hidden">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 mx-auto mb-4 rounded-full overflow-hidden border-4 border-indigo-500">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Rahul Patel" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="font-semibold text-xl">Rahul Patel</h3>
+                            <p class="text-gray-500 mb-4">IIM Ahmedabad, MBA '20</p>
+                            <div class="rating-stars mb-4">⭐⭐⭐⭐⭐</div>
+                            <p class="text-gray-700 italic">
+                                "The case study method at IIM Ahmedabad was transformative. The campus placements are excellent, 
+                                and I landed my dream job at McKinsey right after graduation."
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 3 -->
+                    <div class="review-card hidden">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 mx-auto mb-4 rounded-full overflow-hidden border-4 border-indigo-500">
+                                <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Ananya Reddy" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="font-semibold text-xl">Ananya Reddy</h3>
+                            <p class="text-gray-500 mb-4">St. Stephen's, Economics '22</p>
+                            <div class="rating-stars mb-4">⭐⭐⭐⭐</div>
+                            <p class="text-gray-700 italic">
+                                "The liberal arts education at St. Stephen's gave me a well-rounded perspective. 
+                                The professors are approachable and the Delhi University ecosystem is vibrant."
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 4 -->
+                    <div class="review-card hidden">
+                        <div class="text-center mb-6">
+                            <div class="w-16 h-16 mx-auto mb-4 rounded-full overflow-hidden border-4 border-indigo-500">
+                                <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Arjun Mehta" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="font-semibold text-xl">Arjun Mehta</h3>
+                            <p class="text-gray-500 mb-4">AIIMS Delhi, Medicine '19</p>
+                            <div class="rating-stars mb-4">⭐⭐⭐⭐⭐</div>
+                            <p class="text-gray-700 italic">
+                                "AIIMS provided unparalleled clinical exposure and research opportunities. 
+                                The training is tough but absolutely worth it for aspiring doctors."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center mt-6">
+                    <button id="prevReview" class="mx-2 p-2 rounded-full bg-gray-100 hover:bg-indigo-100">
+                        <i class="fas fa-chevron-left text-indigo-600"></i>
+                    </button>
+                    <button id="nextReview" class="mx-2 p-2 rounded-full bg-gray-100 hover:bg-indigo-100">
+                        <i class="fas fa-chevron-right text-indigo-600"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="bg-indigo-700 rounded-xl shadow-lg p-8 text-center animate__animated animate__fadeIn">
+            <h2 class="text-3xl font-bold text-white mb-4">Looking for More Colleges?</h2>
+            <p class="text-indigo-100 mb-6 max-w-2xl mx-auto">
+                We're constantly expanding our database of colleges across India. Let us know which institution 
+                you'd like to see, and we'll work to include it in our listings.
+            </p>
+            <button class="btn bg-white text-indigo-700 hover:bg-gray-100 py-3 px-8 rounded-lg font-bold text-lg transition-all duration-300 transform hover:scale-105">
+                Request a College
+            </button>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-indigo-800 text-white py-12 px-4">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">EduPortal</h3>
+                    <p class="text-indigo-200">
+                        Empowering students to make informed higher education decisions since 2012.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-indigo-200 hover:text-white transition">Home</a></li>
+                        <li><a href="#" class="text-indigo-200 hover:text-white transition">About Us</a></li>
+                        <li><a href="#" class="text-indigo-200 hover:text-white transition">College Search</a></li>
+                        <li><a href="#" class="text-indigo-200 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-indigo-200 hover:text-white transition">Admission Guide</a></li>
+                        <li><a href="#" class="text-indigo-200 hover:text-white transition">College Rankings</a></li>
+                        <li><a href="#" class="text-indigo-200 hover:text-white transition">Student Reviews</a></li>
+                        <li><a href="#" class="text-indigo-200 hover:text-white transition">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Contact Us</h4>
+                    <address class="text-indigo-200 not-italic">
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> 456 Education Lane, Suite 200</p>
+                        <p class="my-2"><i class="fas fa-phone-alt mr-2"></i> (800) 555-UNIV</p>
+                        <p><i class="fas fa-envelope mr-2"></i> colleges@eduportal.com</p>
+                    </address>
+                </div>
+            </div>
+            <div class="border-t border-indigo-700 pt-6 text-center text-indigo-300">
+                <p>&copy; 2023 EduPortal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script>
+        // College card animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const collegeCards = document.querySelectorAll('.college-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            collegeCards.forEach(card => {
+                observer.observe(card);
+            });
+            
+            // Testimonial carousel
+            const reviews = document.querySelectorAll('.review-card');
+            let currentIndex = 0;
+            
+            function showReview(index) {
+                reviews.forEach((review, i) => {
+                    if (i === index) {
+                        review.classList.remove('hidden');
+                        review.classList.add('visible');
+                    } else {
+                        review.classList.remove('visible');
+                        review.classList.add('hidden');
+                    }
+                });
+            }
+            
+            function nextReview() {
+                currentIndex = (currentIndex + 1) % reviews.length;
+                showReview(currentIndex);
+            }
+            
+            function prevReview() {
+                currentIndex = (currentIndex - 1 + reviews.length) % reviews.length;
+                showReview(currentIndex);
+            }
+            
+            document.getElementById('nextReview').addEventListener('click', nextReview);
+            document.getElementById('prevReview').addEventListener('click', prevReview);
+            
+            // Auto-rotate reviews
+            setInterval(nextReview, 8000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPortal - Your Education Gateway</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <style>
+    /* Custom styles with smooth transitions */
+    :root {
+      --primary: #2f855a;
+      --primary-light: #38a169;
+      --primary-dark: #276749;
+      --secondary: #f7fafc;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+    
+    .dropdown:hover .dropdown-menu {
+      display: block;
+      animation: fadeIn 0.3s ease-out;
+    }
+    
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      background-color: var(--primary-dark);
+      border-radius: 0.375rem;
+      z-index: 50;
+      min-width: 200px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    
+    .dropdown-menu select {
+      transition: all 0.3s ease;
+    }
+    
+    .dropdown-menu select:hover {
+      background-color: var(--primary-light);
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -2px;
+      left: 0;
+      background-color: white;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .hero-section {
+      background-blend-mode: overlay;
+      transition: background-position 10s ease-in-out;
+    }
+    
+    .hero-section:hover {
+      background-position: right center;
+    }
+    
+    .feature-card {
+      transition: all 0.3s ease;
+      backface-visibility: hidden;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: all 0.6s ease;
+    }
+    
+    .btn:hover::after {
+      left: 100%;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <!-- Navigation -->
+  <header class="sticky top-0 z-50 shadow-lg">
+    <nav class="bg-green-700 w-full flex justify-between items-center h-20 px-4 sm:px-6 lg:px-8 text-white relative">
+      <div class="flex items-center">
+        <img src="https://via.placeholder.com/150x50?text=EduPortal" alt="EduPortal Logo" class="h-12 ">
+      </div>
+
+      <div class="hidden md:flex items-center space-x-8">
+        
+
+        <a href="reports.html" class="nav-link font-semibold text-lg">Reports</a>
+        <a href="alumni.html" class="nav-link font-semibold text-lg">Alumni</a>
+        <a href="analysis.html" class="nav-link font-semibold text-lg">Marksheet Analysis</a>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <button id="authBtn" class="btn border-2 border-white py-2 px-4 hover:bg-green-600 hover:border-green-600 font-semibold rounded-lg transition-all duration-300">
+         <a href="index.html">Logout</a>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section bg-cover bg-center bg-no-repeat h-screen flex items-center justify-center" style="background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+    <div class="text-center px-4 animate__animated animate__fadeIn">
+      <h1 class="text-white text-4xl md:text-6xl font-bold mb-6">Welcome to EduPortal</h1>
+      <p class="text-xl md:text-2xl text-gray-800 font-bold mb-8 max-w-3xl mx-auto">
+        Your comprehensive education management platform connecting students, schools, and colleges
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <button class="btn bg-green-600 hover:bg-green-700 text-white py-3 px-8 rounded-lg font-bold text-lg transition-all duration-300 transform hover:scale-105">
+         <a href="getstarted.html">Get Started</a>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">Explore Education Opportunities</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- College Card -->
+        <div class="feature-card bg-white rounded-xl shadow-md overflow-hidden animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+          <div class="flex flex-col md:flex-row">
+            <div class="p-6 md:p-8 flex-1">
+              <div class="flex items-center mb-4">
+                <div class="bg-green-100 p-3 rounded-full mr-4">
+                  <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                  </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800"><a href="explorecolleges.html">Colleges</a></h3>
+              </div>
+              <p class="text-gray-600 mb-6">
+                Dive into the vibrant world of higher education. Our "Explore College" section is your guide to finding the ideal institution for your academic and personal goals.
+              </p>
+              <button class="btn bg-green-600 hover:bg-green-700 text-white py-2 px-6 rounded-lg font-medium transition-all duration-300"><a href="explorecolleges.html">
+                Discover Colleges </a>
+              </button>
+            </div>
+            <div class="hidden md:block w-1/3">
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="College Students" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+        
+        <!-- School Card -->
+        <div class="feature-card bg-white rounded-xl shadow-md overflow-hidden animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+          <div class="flex flex-col md:flex-row">
+            <div class="p-6 md:p-8 flex-1">
+              <div class="flex items-center mb-4">
+                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                  <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"></path>
+                  </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800">Explore Schools</h3>
+              </div>
+              <p class="text-gray-600 mb-6">
+                Finding the perfect school? We've got you covered! Discover the best educational institutions tailored to your needs and aspirations.
+              </p>
+              <a href="exploreschools.html" class="btn bg-blue-600 hover:bg-blue-700 text-white py-2 px-6 rounded-lg font-medium inline-block transition-all duration-300">
+                Find Schools
+              </a>
+            </div>
+            <div class="hidden md:block w-1/3">
+              <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="School Children" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Additional Features Section -->
+  <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">Our Key Features</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div class="feature-card bg-white p-8 rounded-xl shadow-md text-center animate__animated animate__fadeIn" style="animation-delay: 0.2s;">
+          <div class="bg-green-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4">
+            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Secure Admission Process</h3>
+          <p class="text-gray-600">
+            Streamlined and secure admission procedures for all educational levels with real-time tracking.
+          </p>
+        </div>
+        
+        <!-- Feature 2 -->
+        <div class="feature-card bg-white p-8 rounded-xl shadow-md text-center animate__animated animate__fadeIn" style="animation-delay: 0.4s;">
+          <div class="bg-blue-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4">
+            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Comprehensive Reports</h3>
+          <p class="text-gray-600">
+            Detailed analytics and reports to help institutions and students make data-driven decisions.
+          </p>
+        </div>
+        
+        <!-- Feature 3 -->
+        <div class="feature-card bg-white p-8 rounded-xl shadow-md text-center animate__animated animate__fadeIn" style="animation-delay: 0.6s;">
+          <div class="bg-purple-100 w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4">
+            <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Alumni Network</h3>
+          <p class="text-gray-600">
+            Connect with alumni and leverage their experience for career guidance and mentorship.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-green-800 text-white py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <h3 class="text-xl font-bold mb-4">EduPortal</h3>
+        <p class="text-green-200">
+          Bridging the gap between students and educational institutions with innovative solutions.
+        </p>
+      </div>
+      
+      <div>
+        <h4 class="font-semibold text-lg mb-4">Quick Links</h4>
+        <ul class="space-y-2">
+          <li><a href="index1.html" class="text-green-200 hover:text-white transition">Home</a></li>
+          <li><a href="#" class="text-green-200 hover:text-white transition">About Us</a></li>
+          <li><a href="#" class="text-green-200 hover:text-white transition">Services</a></li>
+          <li><a href="#" class="text-green-200 hover:text-white transition">Contact</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h4 class="font-semibold text-lg mb-4">Resources</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="text-green-200 hover:text-white transition">Blog</a></li>
+          <li><a href="#" class="text-green-200 hover:text-white transition">FAQs</a></li>
+          <li><a href="#" class="text-green-200 hover:text-white transition">Help Center</a></li>
+          <li><a href="#" class="text-green-200 hover:text-white transition">Privacy Policy</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h4 class="font-semibold text-lg mb-4">Contact Us</h4>
+        <address class="text-green-200 not-italic">
+          <p>123 Education Street</p>
+          <p>Knowledge City, 10101</p>
+          <p class="mt-2">Email: info@eduportal.com</p>
+          <p>Phone: +1 (234) 567-8900</p>
+        </address>
+      </div>
+    </div>
+    
+    <div class="max-w-7xl mx-auto mt-12 pt-6 border-t border-green-700 text-center text-green-300">
+      <p>&copy; 2023 EduPortal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+//button functionality 
+ const authBtn = document.getElementById('authBtn');
+
+        // Check login state from localStorage
+        function isLoggedIn() {
+            return localStorage.getItem('loggedIn') === 'true';
+        }
+
+        // Update button text based on login state
+        function updateButton() {
+            if (isLoggedIn()) {
+                authBtn.textContent = 'Logout';
+            } else {
+                authBtn.textContent = 'Login';
+            }
+        }
+
+        // On button click
+        authBtn.addEventListener('click', () => {
+            if (isLoggedIn()) {
+                // Logout
+                localStorage.setItem('loggedIn', 'false');
+                updateButton();
+                // Redirect to login page
+                window.location.href = 'loginpage.html';
+            } else {
+                // Login
+                localStorage.setItem('loggedIn', 'true');
+                updateButton();
+            }
+        });
+
+        // Initialize button text
+        updateButton();
+
+    // Simple animation trigger on scroll
+    document.addEventListener('DOMContentLoaded', function() {
+      const featureCards = document.querySelectorAll('.feature-card');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate__fadeInUp');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      
+      featureCards.forEach(card => {
+        observer.observe(card);
+      });
+    });
+  </script>
+</body>
+</html>

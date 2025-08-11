@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marksheet Analysis</title>
+    <link rel="stylesheet" href="analysis.css">
+    
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Marksheet Analysis</h1>
+            <p>Upload your marksheet to analyze your performance.</p>
+        </header>
+        <main>
+            <form id="uploadForm">
+                <input type="file" id="marksheet" accept=".pdf,.jpg,.jpeg,.png" required>
+                <button type="submit">Upload Marksheet</button>
+            </form>
+            <div id="analysisResult" class="hidden">
+                <h2>Analysis Result</h2>
+                <p id="resultText"></p>
+            </div>
+        </main>
+    </div>
+    <script src="analysis.js"></script>
+</body>
+</html>

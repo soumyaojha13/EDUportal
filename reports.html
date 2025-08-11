@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <title>EduPortal Report Management</title>
+    <style>
+        /* Custom transitions and animations */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn-hover {
+            transition: all 0.2s ease;
+        }
+        .btn-hover:hover {
+            transform: translateY(-2px);
+        }
+        .report-item {
+            transition: all 0.2s ease;
+        }
+        .report-item:hover {
+            background-color: #f8fafc;
+        }
+        select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+        }
+    </style>
+    <script>
+        // Sample data for institutions and their reports
+        const institutionReports = {
+            "Institution A": [
+                { course: "Sports activities", grade: "A" },
+                { course: "Curriculum", grade: "B+" },
+                { course: "Annual fests and others", grade: "A-" }
+            ],
+            "Institution B": [
+                { course: "Sports Activties", grade: "B" },
+                { course: "Cirriculum", grade: "A" },
+                { course: "Annual fests and others", grade: "B+" }
+            ],
+            "Institution C": [
+                { course: "Sports activities", grade: "C+" },
+                { course: "Cirriculum", grade: "B-" },
+                { course: "Annual fests and others", grade: "A" }
+            ]
+        };
+
+      function displayReports() {
+    const institutionSelect = document.getElementById("institutionSelect");
+    const selectedInstitution = institutionSelect.value;
+    const reportsContainer = document.getElementById("reportsContainer");
+
+    // Clear previous reports
+    reportsContainer.innerHTML = "";
+
+     
+
+    if (selectedInstitution) {
+        // Fetch reports from the backend
+
+           const token = localStorage.getItem('authToken');
+
+fetch(`http://localhost:5000/api/reports/${encodeURIComponent(selectedInstitution)}`, {
+  headers: {
+    'Authorization': `Bearer ${token}`
+  }
+}) .then(response => {
+                if (!response.ok) {
+                    throw new Error('Institution not found');
+                }
+                return response.json();
+            })
+            .then(reports => {
+                reports.forEach((report, index) => {
+                    const reportDiv = document.createElement("div");
+                    reportDiv.className = `report-item flex justify-between items-center p-4 border-b border-gray-100 fade-in`;
+                    reportDiv.style.animationDelay = `${index * 0.1}s`;
+                    reportDiv.innerHTML = `
+                        <div>
+                            <h3 class="font-medium text-lg text-gray-800">${report.course}</h3>
+                            <p class="text-gray-600 mt-1">Grade: <span class="font-semibold ${getGradeColor(report.grade)}">${report.grade}</span></p>
+                        </div>
+                        <div>
+                            <a href="http://localhost:5000/reports/${report.file}" target="_blank" class="btn-hover bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-lg shadow-md transition-all duration-200">
+                                Download
+                            </a>
+                        </div>
+                    `;
+                    reportsContainer.appendChild(reportDiv);
+                });
+            })
+            .catch(error => {
+                console.error('Error fetching reports:', error);
+                reportsContainer.innerHTML = `<p class="text-red-500">Error: ${error.message}</p>`;
+            });
+    }
+}
+
+             
+        
+        function getGradeColor(grade) {
+            const gradeMap = {
+                'A': 'text-green-600',
+                'A-': 'text-green-500',
+                'B+': 'text-blue-600',
+                'B': 'text-blue-500',
+                'B-': 'text-yellow-600',
+                'C+': 'text-yellow-500',
+                'C': 'text-orange-500',
+                'C-': 'text-orange-600',
+                'D': 'text-red-500',
+                'F': 'text-red-600'
+            };
+            return gradeMap[grade] || 'text-gray-600';
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-green-600 to-green-700 min-h-screen">
+    <header class="sticky top-0 z-50 shadow-lg">
+        <nav class="bg-green-700 w-full flex justify-between items-center h-20 px-4 sm:px-6 lg:px-8 text-white relative">
+          <div class="flex items-center">
+           <a href="home.html"> <img src="https://via.placeholder.com/150x50?text=EduPortal" alt="EduPortal Logo" class="h-12 "></a>
+          </div>
+    
+          <div class="hidden md:flex items-center space-x-8">
+            <div class="relative dropdown group">
+              <button class="nav-link font-semibold text-lg flex items-center">
+                Forms
+                <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              
+            </div>
+    
+            <a href="reports.html" class="nav-link font-semibold text-lg">Reports</a>
+            <a href="alumni.html" class="nav-link font-semibold text-lg">Alumni</a>
+            <a href="analysis.html" class="nav-link font-semibold text-lg">Marksheet Analysis</a>
+          </div>
+    
+          <div class="flex items-center space-x-4">
+            <button class="btn border-2 border-white py-2 px-4 hover:bg-green-600 hover:border-green-600 font-semibold rounded-lg transition-all duration-300">
+              Logout
+            </button>
+           
+          </div>
+        </nav>
+      </header>
+    
+
+    <div class="container mx-auto p-6 max-w-4xl">
+        <div class="bg-white rounded-xl shadow-2xl overflow-hidden">
+            <div class="bg-green-600 p-6 text-white">
+                <h1 class="text-3xl font-bold mb-2">Report Management</h1>
+                <p class="opacity-90">Access comprehensive reports from educational institutions</p>
+            </div>
+
+            <div class="p-6">
+                <p class="text-gray-700 mb-8 leading-relaxed">
+                    This report section focuses on providing information about schools and colleges, primarily sourced from reports submitted directly by these institutions. These reports, often prepared for accreditation or regulatory compliance, offer detailed insights into various facets of an educational institution. This section will guide you on where to locate these valuable reports and what kind of information they typically contain, enabling a deeper understanding of individual schools and colleges.
+                </p>
+                
+                <!-- Institution Selection -->
+                <div class="mb-8">
+                    <label for="institutionSelect" class="block text-lg font-medium mb-3 text-gray-800">Select Institution:</label>
+                    <select 
+                        id="institutionSelect" 
+                        class="w-full border border-gray-300 rounded-lg p-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all duration-200"
+                        onchange="displayReports()"
+                    >
+                        <option value="">-- Select an Institution --</option>
+                        <option value="Institution A">Institution A</option>
+                        <option value="Institution B">Institution B</option>
+                        <option value="Institution C">Institution C</option>
+                    </select>
+                </div>
+
+                <!-- Reports Section -->
+                <div id="reportsContainer" class="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                    <h2 class="text-2xl font-semibold mb-6 text-gray-800 border-b pb-3 border-gray-200">Institution Reports</h2>
+                    <div class="space-y-3" id="reportsList">
+                        <!-- Reports will be dynamically inserted here -->
+                        <div class="text-center py-10 text-gray-500">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto mb-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <p>Select an institution to view available reports</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html> 
